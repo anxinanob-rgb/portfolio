@@ -11,8 +11,8 @@ m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 addEventListener('keydown', e => {
   if (e.key === 'Escape') m.open = false
 });
-const MAIL = 'info@example.com',
-  LINE = 'https://lin.ee/XXXXXXX';
+const MAIL = 'anxinanob@gmail.com',
+  LINE = 'https://lin.ee/ZBmenmK';
 const cf = document.getElementById('cf'),
   sb = document.getElementById('send'),
   st = document.getElementById('st'),
