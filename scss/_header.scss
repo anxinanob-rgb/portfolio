@@ -1,0 +1,135 @@
+// ===== header:ロゴとハンバーガーメニュー =====
+@use "mixins" as *;
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+
+  @include pc {
+    padding: 24px 0;
+  }
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  position: relative;
+  z-index: 7;
+}
+
+// 三本線のボタン(開くと×になる)
+.menu {
+  summary {
+    list-style: none;
+    cursor: pointer;
+    width: 48px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 7;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  // 開いたときに出るメニュー
+  nav {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: calc(80px + env(safe-area-inset-top, 0px)) 24px 24px;
+    background: var(--bg);
+    border: 0;
+
+    a {
+      width: 100%;
+      max-width: 1040px;
+      margin-inline: auto;
+      padding: 16px 4px;
+      font-size: 24px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+
+      &:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+
+      &:hover {
+        font-weight: 700;
+        color: var(--ink);
+      }
+    }
+  }
+}
+
+body:has(.menu[open]) {
+  overflow: hidden;
+}
+
+.bars {
+  position: relative;
+  width: 24px;
+  height: 16px;
+  display: block;
+
+  i {
+    position: absolute;
+    left: 0;
+    width: 24px;
+    height: 2px;
+    background: var(--ink);
+    transition:
+      transform 0.5s,
+      top 0.5s,
+      opacity 0.5s;
+
+    &:nth-child(1) {
+      top: 0;
+    }
+    &:nth-child(2) {
+      top: 7px;
+    }
+    &:nth-child(3) {
+      top: 14px;
+    }
+  }
+}
+
+.menu[open] .bars i {
+  &:nth-child(1) {
+    top: 7px;
+    transform: rotate(45deg);
+  }
+  &:nth-child(2) {
+    opacity: 0;
+  }
+  &:nth-child(3) {
+    top: 7px;
+    transform: rotate(-45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bars i {
+    transition: none;
+  }
+}
+

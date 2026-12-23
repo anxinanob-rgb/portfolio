@@ -1,0 +1,42 @@
+// ===== footer =====
+@use 'mixins' as *;
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 20px;
+  padding: 24px 0 40px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--mute);
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    font-size: 14px;
+
+    a {
+      display: inline-flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+
+      // 太字にしても幅が変わらないよう、太字の文字を見えない状態で置いておく
+      &::after {
+        content: attr(data-t);
+        height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        font-weight: 700;
+      }
+
+      &:hover,
+      &:focus-visible {
+        font-weight: 700;
+        color: var(--ink);
+      }
+    }
+  }
+}

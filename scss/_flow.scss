@@ -1,0 +1,132 @@
+// ===== flow:ご相談から公開までの流れ =====
+@use 'mixins' as *;
+
+// 「流れを確認する」ボタンの囲み(トップと流れページで使用)
+.flowcta {
+  margin-top: 40px;
+
+  p {
+    margin: 0 0 16px;
+    color: var(--mute);
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  @include pc {
+    .btn {
+      width: auto;
+    }
+  }
+}
+
+// 全体の4段階
+.phases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0 0 56px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    border: 1px solid var(--line);
+    padding: 12px 6px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+    position: relative;
+
+    // 次の段階を示す矢印
+    &:not(:last-child)::after {
+      content: "›";
+      position: absolute;
+      right: -9px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--mute);
+      background: var(--bg);
+      line-height: 1;
+    }
+
+    b {
+      display: block;
+      font-weight: 500;
+      color: var(--accent);
+      font-size: 12px;
+    }
+  }
+
+  @include pc {
+    li {
+      font-size: 15px;
+      padding: 16px 8px;
+
+      b {
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+// STEP 1〜7
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    padding-bottom: 36px;
+    position: relative;
+
+    // STEPをつなぐ縦線
+    &::before {
+      content: "";
+      position: absolute;
+      left: 23px;
+      top: 52px;
+      bottom: 4px;
+      width: 1px;
+      background: var(--line);
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  h3 {
+    margin: 10px 0 6px;
+  }
+}
+
+.num {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  background: var(--bg);
+}
+
+.desc {
+  margin: 0;
+  color: var(--mute);
+}
+
+.note {
+  margin: 48px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 14px;
+}

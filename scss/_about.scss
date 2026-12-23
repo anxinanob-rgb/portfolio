@@ -1,0 +1,60 @@
+// ===== about:経歴 =====
+@use "mixins" as *;
+
+.about {
+  display: grid;
+  gap: 32px;
+
+  .ph {
+    aspect-ratio: 1 / 1;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+  }
+
+  p {
+    margin: 0;
+    color: var(--mute);
+  }
+
+  @include pc {
+    grid-template-columns: 320px 1fr;
+    gap: 56px;
+
+    .ph {
+      aspect-ratio: auto;
+      align-self: stretch;
+
+      img {
+        object-fit: contain;
+      }
+    }
+  }
+}
+
+// 年表
+.tl {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+
+  li {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  b {
+    font-weight: 500;
+    color: var(--mute);
+  }
+}

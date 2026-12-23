@@ -1,0 +1,29 @@
+// ===== contact:お問い合わせ(トップの案内と、画面下の固定ボタン) =====
+@use 'mixins' as *;
+
+.contact p {
+  max-width: 80em;
+  color: var(--mute);
+  margin: 0 0 28px;
+  word-break: auto-phrase;
+  text-wrap: pretty; 
+}
+
+// スマホで画面下に固定する「制作を相談する」
+.fab {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  background: var(--ink);
+  color: var(--bg);
+  text-align: center;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 14px 24px calc(14px + env(safe-area-inset-bottom, 0px));
+
+  @include pc {
+    display: none;
+  }
+}

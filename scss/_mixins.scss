@@ -1,0 +1,25 @@
+// PC表示に切り替わる画面幅
+$bp-pc: 760px;
+
+// スマホファースト:基本はスマホ用、PCだけ上書きする
+@mixin pc {
+  @media (min-width: $bp-pc) {
+    @content;
+  }
+}
+
+// ダークモード用の色
+@mixin dark-colors {
+  --bg: #14191b;
+  --ink: #e8eced;
+  --mute: #a9b3b7;
+  --line: #2c3538;
+  --ph: #20282b;
+  --accent: #6fc1cc;
+}
+
+// キーボード操作時の枠線
+@mixin focus-ring($offset: 3px) {
+  outline: 2px solid var(--accent);
+  outline-offset: $offset;
+}

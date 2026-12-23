@@ -1,0 +1,218 @@
+// ===== base:色・全体の設定・共通パーツ =====
+@use "mixins" as *;
+
+:root {
+  --bg: #fff;
+  --ink: #1e2528;
+  --mute: #4a5459;
+  --line: #d5dadc;
+  --ph: #e9eced;
+  --accent: #de8647;
+  color-scheme: light dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-colors;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include dark-colors;
+}
+
+html {
+  scroll-padding-top: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  line-height: 1.9;
+  padding-bottom: 64px; // 画面下の固定ボタンに隠れない余白
+
+  @include pc {
+    padding-bottom: 0;
+  }
+}
+
+a {
+  color: inherit;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--line);
+
+  @include pc {
+    padding: 80px 0;
+  }
+}
+
+h1 {
+  font-size: clamp(28px, 6.4vw, 44px);
+  line-height: 1.5;
+  font-weight: 600;
+  margin: 0 0 20px;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 40px;
+  letter-spacing: 0.06em;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 650;
+  margin: 0 0 6px;
+}
+
+// 下層ページ(流れ・フォーム)の見出しと導入文
+.fh {
+  font-size: clamp(24px, 5.5vw, 36px);
+}
+
+.lead {
+  color: var(--mute);
+  max-width: 60em;
+  margin: 0 0 40px;
+}
+
+// ナビのリンク(ヘッダー・フッター共通)
+nav a {
+  display: block;
+  padding: 12px 0;
+  text-decoration: none;
+  color: var(--mute);
+
+  &:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
+
+// ボタン
+.btn {
+  display: inline-block;
+  min-height: 48px;
+  padding: 11px 28px;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--bg);
+    color: var(--ink);
+  }
+}
+
+.btn-og {
+  display: inline-block;
+  min-height: 48px;
+  padding: 11px 28px;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--accent);
+    color: var(--bg);
+    border: 1px solid var(--accent);
+  }
+}
+
+.btn-wh {
+  display: inline-block;
+  min-height: 48px;
+  padding: 11px 28px;
+  border: 1px solid var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--accent);
+    color: var(--bg);
+    border: 1px solid var(--accent);
+  }
+}
+
+// 画像の仮置き枠(画像を入れたら<img>に置き換える)
+.ph {
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  small {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    font-size: 12px;
+    color: var(--mute);
+  }
+}
+
+// 変更:セクション全体ではなく、見出し(h2)以外の中身だけを隠す
+.fade > :not(h2) {
+  opacity: 0;
+  transform: translateY(24px);
+  // .3s の遅れ(3つ目の数値)を付けて、見出しより少し後に出す
+  transition: opacity .8s ease .3s, transform .8s ease .3s;
+}
+
+.fade.is-visible > :not(h2) {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade > :not(h2) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
