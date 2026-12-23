@@ -12,7 +12,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape') m.open = false
 });
 const MAIL = 'anxinanob@gmail.com',
-  LINE = 'https://lin.ee/ZBmenmK';
+  LINE = '@026mvsfg';
 const cf = document.getElementById('cf'),
   sb = document.getElementById('send'),
   st = document.getElementById('st'),
